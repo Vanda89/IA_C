@@ -1,10 +1,6 @@
-#include "rectangle.h"
+#include "vectors.h"
 
 
-
-double Rectangle::area() const {      // la méthode area de Rectangle
-    return width * height;            // les champs du rectangle, directement
-}
 
 double sum(const std::vector<double>& v) {
     double result = 0.0;
@@ -21,11 +17,6 @@ void scale(std::vector<double>& v, double factor) {
     for(double& val : v) {
         val = val * factor;
     }
-
-    // for (size_t i = 0; i < v.size(); i++)
-    // {
-    //     v[i] *= factor;
-    // }
     
 }
 

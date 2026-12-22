@@ -19,11 +19,28 @@ struct Example {
     int expected;                 // la sortie attendue pour ces entrées
 };
  
+const std::vector<Example> and_examples = {
+    {{0, 0}, 0},
+    {{0, 1}, 0},
+    {{1, 0}, 0},
+    {{1, 1}, 1}
+};
 
+const std::vector<Example> or_examples = {
+    {{0, 0}, 0},
+    {{0, 1}, 1},
+    {{1, 0}, 1},
+    {{1, 1}, 1}
+};
 
 void print_truth_table(const Neuron& n);
 int count_errors(const Neuron& n, const std::vector<Example>& examples);
-Neuron random_search(const std::vector<Example>& examples, int max_tries);
+
+double sigmoid(double z);
+// double Neuron::output(const std::vector<double>& inputs) const;
+double total_error(const Neuron& n, const std::vector<Example>& examples);
+double& param(Neuron& n, size_t i);
+void adjust_step(Neuron& n, const std::vector<Example>& examples, double step);
 
 
 #endif

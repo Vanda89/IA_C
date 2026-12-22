@@ -1,9 +1,9 @@
 #include <cstdio>
 #include <cstdlib>
 #include <ctime>
-#include "test_cpp.h"
-#include "rectangle.h"
-#include "neuron.h"
+#include "../vectors.h"
+#include "../neuron.h"
+#include "random_search.h"
 
 
 int main(void) {
@@ -13,11 +13,6 @@ int main(void) {
 
     printf("%f\n", sum(vec));
 
-    Rectangle r = {3.0, 2.0};
-    printf("%f rect\n", r.area());            // affiche 6.000000
-    std::vector<Rectangle> rectangles = {{3.0, 2.0}, {1.0, 5.0}};
-    for (const Rectangle& r : rectangles) {
-    printf("%f rect\n", r.area());}
 
     printf("\n");
     Neuron n = {{1.0, -1.0}, 0.5};
@@ -37,20 +32,6 @@ int main(void) {
     printf("\n");
     print_truth_table(n);
 
-
-    std::vector<Example> and_examples = {
-        {{0, 0}, 0},
-        {{0, 1}, 0},
-        {{1, 0}, 0},
-        {{1, 1}, 1}
-    };
-
-    std::vector<Example> or_examples = {
-        {{0, 0}, 0},
-        {{0, 1}, 1},
-        {{1, 0}, 1},
-        {{1, 1}, 1}
-    };
 
     printf("\n");
 
@@ -124,6 +105,8 @@ la sortie
     Non le nombre d'essais n'est pas toujours le même car les modif sont choisies au hasard.
     Oui je pense qu'il peut y arriver que la recherche n'arrive pas à 0 erreurs après beaucoup d'essais.
     */
+
+    
 
     return 0;
 }
