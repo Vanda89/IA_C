@@ -41,3 +41,27 @@ int train(Neuron& n, const std::vector<Example>& examples, double learning_rate,
 
     return -1;
 }
+
+void adjust_step(Neuron& n, const std::vector<Example>& examples, double step) {
+    
+    for (size_t i = 0; i < n.weights.size() + 1 ; i++)
+    {
+        double& current_param = param(n, i);
+        double initial_value = current_param;
+        double initial_error = total_error(n, examples);
+
+        current_param = initial_value + step;
+        double error_sup = total_error(n, examples);
+        
+        current_param = initial_value - step;
+        double error_inf = total_error(n, examples); 
+
+        if (error_sup < initial_error && error_sup <= error_inf) {
+            current_param = initial_value + step;
+        } else if (error_inf < initial_error && error_inf <= error_sup) {
+            current_param = initial_value - step;
+        } else {
+            current_param = initial_value;
+        }
+    }
+}

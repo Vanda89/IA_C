@@ -11,6 +11,7 @@ struct Neuron {
     //1*2+1*2-3 = 1 -> 1 > 0 -> 1
     // 0*2 + 1*2 -3 = -1 -> -1 < 0
     int predict(const std::vector<double>& inputs) const;
+    double output(const std::vector<double>& inputs) const;
 
 };
 
@@ -33,11 +34,17 @@ const std::vector<Example> or_examples = {
     {{1, 1}, 1}
 };
 
+const std::vector<Example> xor_examples = {
+    {{0, 0}, 0},
+    {{0, 1}, 1},
+    {{1, 0}, 1},
+    {{1, 1}, 0},
+};
+
 void print_truth_table(const Neuron& n);
 int count_errors(const Neuron& n, const std::vector<Example>& examples);
 
 double sigmoid(double z);
-// double Neuron::output(const std::vector<double>& inputs) const;
 double total_error(const Neuron& n, const std::vector<Example>& examples);
 double& param(Neuron& n, size_t i);
 void adjust_step(Neuron& n, const std::vector<Example>& examples, double step);

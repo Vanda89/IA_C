@@ -1,6 +1,7 @@
 #include "neuron.h"
 #include <cstdio>
 #include <cstdlib>
+#include <cmath>
 
 int Neuron::predict(const std::vector<double>& inputs) const {
     double n = bias;
@@ -34,14 +35,39 @@ int count_errors(const Neuron& n, const std::vector<Example>& examples) {
     return counter;
 }
 
+double sigmoid(double z) {
+    return 1.0 / (1.0 + std::exp(-z));   // std::exp : la fonction exponentielle, dans <cmath>
+}
 
+double Neuron::output(const std::vector<double>& inputs) const {
+    double n = bias;
 
+    for (size_t i = 0; i < inputs.size(); i++)
+    {
+       n += inputs[i] * weights[i]; 
+    }
 
+    return sigmoid(n); 
+}
+
+double total_error(const Neuron& n, const std::vector<Example>& examples) {
+    double total = 0;
+
+    for (const auto& example : examples) {
+        double output = n.output(example.inputs);
+
+        double difference = example.expected - output;
+        total += difference * difference;
+    }
+
+    return total;   
+}
 
 double& param(Neuron& n, size_t i) {
     if (i < n.weights.size()) return n.weights[i];
     return n.bias;
 }
+
 
 
 
